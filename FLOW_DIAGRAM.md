@@ -2,16 +2,16 @@
 
 ```mermaid
 flowchart TD
-    A[Client calls process_file(file_type, file_content)] --> B{Is content empty?}
-    B -- Yes --> C[Raise FileProcessingError: "File content cannot be empty"]
+    A[Client calls process_file with type and content] --> B{Is content empty?}
+    B -- Yes --> C[Raise FileProcessingError: File content cannot be empty]
     B -- No --> D[ProcessorFactory resolves file type]
     D --> E{Processor found?}
-    E -- No --> F[Raise FileProcessingError: "Unsupported file type"]
-    E -- Yes --> G[Instantiate processor and call process(file_content)]
+    E -- No --> F[Raise FileProcessingError: Unsupported file type]
+    E -- Yes --> G[Instantiate processor and call process]
     G --> H[Processor validates and parses content]
     H --> I{Valid and parseable content?}
     I -- No --> J[Raise FileProcessingError with parser-specific message]
-    I -- Yes --> K[Return {"record_count": N}]
+    I -- Yes --> K[Return record_count]
     K --> L[Client receives record count]
 ```
 
