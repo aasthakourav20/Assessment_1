@@ -31,7 +31,7 @@ print(result)  # {"record_count": 2}
 ## Run Tests
 
 ```bash
-pytest
+pytest -m pytest -q
 ```
 
 ## Design Patterns Used
@@ -61,5 +61,15 @@ No changes are required to `process_file`.
 
 ## Error Handling
 
+The application uses `FileProcessingError` for all expected validation and parsing failures.
 
-The CSV, JSON, and XML processors each raise their own processing error class.
+- `process_file` raises `FileProcessingError` when the input content is empty or only whitespace.
+- `ProcessorFactory` raises `FileProcessingError` for unsupported file types.
+- Each processor raises `FileProcessingError` if the content cannot be parsed or does not meet the expected format:
+  - `CsvProcessor` fails when the CSV has no header row.
+  - `JsonProcessor` fails for invalid JSON or when the JSON value is not an array.
+  - `XmlProcessor` fails for invalid XML.
+
+This keeps error handling consistent and allows callers to catch a single exception type for all processing errors.
+
+
